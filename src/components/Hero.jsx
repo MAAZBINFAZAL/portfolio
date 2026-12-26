@@ -1,5 +1,5 @@
 import React from 'react'
-import profile from '../assets/profile.jpg'
+import profile from '../assets/Profile.jpg'
 import divider from '../assets/divider.gif'
 
 export default function Hero() {
