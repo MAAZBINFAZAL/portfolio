@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Briefcase, Cpu, Users, Globe } from "lucide-react";
+import { Briefcase, Cpu, Users, Globe, FlaskConical } from "lucide-react";
 import divider from "../assets/divider.gif";
 
 const fadeInUp = {
