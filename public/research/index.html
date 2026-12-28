@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biomedical imaging research · Maaz Bin Fazal</title>
+<meta name="description" content="Explore MATLAB and Python source, annotated segmentation figures and research reports on myocardial infarct quantification and CT kidney segmentation.">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:0 5%;background:#0b1322;color:#eef5ff;font:16px/1.6 system-ui}a{color:#6ce3d3;text-underline-offset:4px}nav,footer,.row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}nav,footer{justify-content:space-between;padding:23px 0;border-bottom:1px solid #2b384a}header{padding:55px 0 28px}h1,h2,h3{letter-spacing:-.035em;line-height:1.13;margin:12px 0}h1{font-size:clamp(36px,6vw,68px)}h2{font-size:29px}p{color:#becddd;max-width:740px}small,label{color:#7ae3d5;font:600 12px monospace;letter-spacing:.1em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}article,.viewer{padding:24px;border-radius:18px;border:1px solid #2d4057;background:#121f32;display:flex;flex-direction:column}figure{margin:15px 0}img{border-radius:9px;width:100%;aspect-ratio:1.56;object-fit:contain;background:white;display:block}figcaption{color:#9cacc0;font-size:13px;margin-top:7px}.row{margin-top:auto}.btn,button,input{cursor:pointer;background:#20354d;color:#e3eefb;border:1px solid #395671;border-radius:8px;padding:10px 13px;text-decoration:none;font:inherit}input{cursor:text;width:100%;margin:10px 0 16px}button:hover,.btn:hover,button.active{color:#09192b;background:#77e1d2}section{padding:60px 0 30px}.browser{display:grid;grid-template-columns:30% minmax(0,1fr);gap:14px}aside button{display:block;text-align:left;width:100%;margin:0 0 6px;font-size:14px}aside small{display:block;margin:18px 0 7px}.viewer{padding:16px;min-width:0}pre{margin:16px 0 0;background:#070f1b;color:#d2e2f2;padding:18px;font:13px/1.7 monospace;overflow:auto;height:510px;tab-size:4;border-radius:8px}strong{color:white}#file{overflow-wrap:anywhere}#note{font-size:14px}footer{font-size:14px;margin-bottom:28px}@media(max-width:780px){.grid,.browser{grid-template-columns:100%}article{padding:17px}header{padding-top:32px}pre{height:410px}}
+</style>
+<nav><a href="/">← Maaz Bin Fazal</a><a href="#code">Browse source code ↓</a></nav>
+<header><small>Grand Valley State University · Research portfolio</small>
+<h1>Biomedical imaging</h1><p>How closely do automated measurements agree with manual outlines? I compared segmentation methods on stained heart tissue and abdominal CT scans, then checked where the estimates differed from the reference measurements.</p></header>
+<main><div class="grid">
+<article id="infarct"><small>01 / Tissue analysis · MATLAB</small><h2>Measuring myocardial infarction</h2>
+<figure><a href="infarct.jpg"><img src="infarct.jpg" alt="Four TTC heart slices and their automated and manually traced tissue and infarct masks"></a><figcaption>Figure 3 · Automated and manual masks for four TTC-stained slices.</figcaption></figure>
+<p>I used CIELAB color thresholds to isolate pale tissue and compared the masks with manual Fiji tracings. A second pipeline explored frequency-domain filtering.</p>
+<p>The color method overestimated the infarct fraction on all four slices. The mean absolute error was <strong>18.33 percentage points</strong>. The frequency comparison was qualitative.</p>
+<div class="row"><a class="btn" href="infarct.pdf">Report · Nov 19, 2026 ↗</a><a href="#code" data-study="TTC">View MATLAB</a></div></article>
+<article id="kidney"><small>02 / CT segmentation · MATLAB + Python</small><h2>Measuring kidney tissue in 3D</h2>
+<figure><a href="kidney.jpg"><img src="kidney.jpg" alt="Axial CT, reference mask, refined prediction and overlaid renal contours with a slice area curve"></a><figcaption>Figure 3 · Boundary refinement on KiTS19 case 00020, slice 36.</figcaption></figure>
+<p>I compared intensity segmentation, boundary refinement and a 2.5D U-Net on 45 development and 15 test cases. The reference masks exclude tumor tissue.</p>
+<p>Refinement improved mean test Dice from <strong>81.69% to 82.34%</strong>, yet mean absolute volume error rose from 68.27 to 70.28 mL. The U-Net averaged <strong>88.42% Dice</strong> and 47.16 mL error.</p>
+<div class="row"><a class="btn" href="kidney.pdf">Report · Dec 14, 2026 ↗</a><a href="#code" data-study="Kidney">View methods</a></div></article></div>
+<section id="code"><small>Implementation</small><h2>Source code</h2>
+<p>Choose a file to read it here or download it. Measurements above come from the linked reports. The notebook is a development version. Input images and trained weights are separate.</p>
+<label for="search">Filter by method, language or filename</label><input type="search" id="search" placeholder="Try U-Net, Fourier or MATLAB">
+<div class="browser"><aside id="list"></aside><div class="viewer"><strong id="file"></strong><p id="note"></p><a id="download" download>Download source ↓</a><pre tabindex="0" aria-label="Source preview"></pre></div></div>
+</section></main><footer><span>Maaz Bin Fazal · Biomedical image processing</span><a href="https://github.com/MAAZBINFAZAL/portfolio/tree/main/public/research">Research files on GitHub ↗</a></footer>
+<script>
+const files=[
+['TTC','CIELAB and Otsu','Automated_TTC_Infarct_Analysis_Convenional.m','Compare infarct masks with manual reference tracings.'],
+['TTC','Frequency domain','Automated_TTC_Infarct_Analysis_FrequencyDomain.m','Explore Gaussian smoothing and adaptive thresholding.'],
+['Kidney','Intensity and morphology','KidneyIntensity60.m','Start here with KiTS19 imaging and segmentation NIfTI files. Requires Image Processing Toolbox.'],
+['Kidney','Boundary refinement','KidneyBoundary60.m','Select the KidneyIntensityResults folder produced by the first method.'],
+['Kidney','2.5D U-Net','KidneyMethod3_MyDrive.ipynb','Development notebook for Colab. Preview shows code cells. Download for setup, credits and license.'],
+['Image filters','High-pass filters','Maaz_LE8_PartB_HighPass.m','Fourier filtering with ideal, Butterworth and Gaussian masks. Input is TestPattern.tif.'],
+['Image filters','Laplacian','Maaz_LE8_PartB_Laplacian.m','Compare spatial and Fourier implementations using Moon.tif.']
+]
+const el=s=>document.querySelector(s),search=el('#search'),list=el('aside'),pre=el('pre'),link=el('#download')
+let current=0
+async function show(item,button){
+ const id=++current
+ list.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===button))
+ link.hidden=!item
+ el('#file').textContent=item?item[2]:'No matching files'
+ el('#note').textContent=item?item[3]:'Clear the filter to explore all methods.'
+ pre.textContent=''
+ if(!item)return
+ link.href='code/'+encodeURIComponent(item[2])
+ pre.textContent='Loading…'
+ try{
+ const res=await fetch(link.href)
+ if(!res.ok)throw Error()
+ let s=await res.text()
+ if(id!==current)return
+ if(item[2].endsWith('.ipynb'))s=JSON.parse(s).cells.filter(c=>c.cell_type==='code').map(c=>[].concat(c.source).join('')).join('\n\n')
+ pre.textContent=s
+ pre.scrollTo(0,0)
+ }catch{if(id===current)pre.textContent='Preview unavailable. Use the download link above.'}
+}
+function render(){
+ list.replaceChildren()
+ let group,first
+ for(const f of files){
+ const lang=f[2].endsWith('.m')?'MATLAB':'Python'
+ if(!(f.join(' ')+' '+lang).toLowerCase().includes(search.value.trim().toLowerCase()))continue
+ if(group!==f[0]){group=f[0];const label=document.createElement('small');label.textContent=group;list.append(label)}
+ const b=document.createElement('button');b.textContent=f[1];b.onclick=()=>show(f,b);list.append(b);if(!first)first=b
+ }
+ if(first)first.click();else show(null)
+}
+search.oninput=render
+document.querySelectorAll('[data-study]').forEach(a=>a.onclick=()=>{search.value=a.dataset.study;render()})
+render()
+</script></html>
